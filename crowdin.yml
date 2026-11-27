@@ -1,0 +1,7 @@
+project_id: 559689
+api_token_env: CROWDIN_TOKEN
+preserve_hierarchy: true
+
+files:
+  - source: /resources/languages/source.json
+    translation: /resources/languages/%two_letters_code%.json
