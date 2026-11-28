@@ -107,3 +107,7 @@ void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_
 void TruncateString(char* dest, const char* orig, int nsize, int tpos);
 void FormatNumber(char* str, u64 number);
 void FormatBytes(char* str, u64 bytes, bool full);
+
+bool GetFontFromPbm(const void* pbm, u32 pbm_size, u8** font, u32* width);
+bool GetFontFromRiff(const void* riff, u32 riff_size, u8** font, u32* width, u32* height);
+void SetFont(const u8* font, u32 width, u32 height);
