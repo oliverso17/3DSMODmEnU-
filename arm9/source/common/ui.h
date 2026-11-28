@@ -8,6 +8,10 @@
 
 #include "common.h"
 
+#ifndef PRINTF_ARGS
+#define PRINTF_ARGS(n) __attribute__((format(printf, n, n+1)))
+#endif
+
 #define RGB(r,g,b)          ((r)<<16|(g)<<8|(b))
 
 // Base colors (Black = White, Green = Blue)
@@ -88,6 +92,18 @@
 #define COLOR_BRIGHTYELLOW  RGB(0xFF, 0xFF, 0x40)
 #endif
 
+#ifndef COLOR_TINTEDBLUE
+#define COLOR_TINTEDBLUE    RGB(0x60, 0x80, 0xFF)
+#endif
+
+#ifndef COLOR_TINTEDYELLOW
+#define COLOR_TINTEDYELLOW  RGB(0xFF, 0xFF, 0x80)
+#endif
+
+#ifndef COLOR_TINTEDGREEN
+#define COLOR_TINTEDGREEN   RGB(0x60, 0x80, 0xFF)
+#endif
+
 #ifndef COLOR_SUPERFUCHSIA
 #define COLOR_SUPERFUCHSIA  RGB(0xFF, 0x00, 0xEF)
 #endif
@@ -108,3 +124,40 @@
 #ifndef COLOR_BOOT_FONT
 #define COLOR_BOOT_FONT     COLOR_REALBLACK
 #endif
+
+// Screen dimensions & framebuffers
+#define BYTES_PER_PIXEL     3
+#define SCREEN_HEIGHT       240
+#define SCREEN_WIDTH_TOP    400
+#define SCREEN_WIDTH_BOT    320
+#define SCREEN_SIZE_TOP     (SCREEN_WIDTH_TOP * SCREEN_HEIGHT * BYTES_PER_PIXEL)
+#define SCREEN_SIZE_BOT     (SCREEN_WIDTH_BOT * SCREEN_HEIGHT * BYTES_PER_PIXEL)
+
+#define TOP_SCREEN          ((u8*)0x18300000)
+#define BOT_SCREEN          ((u8*)0x18346500)
+
+// Font dimensions
+#define FONT_WIDTH_EXT      8
+#define FONT_HEIGHT_EXT     10
+
+// UI function declarations
+void ClearScreen(u8* screen, u32 color);
+void ClearScreenF(bool clear_top, bool clear_bot, u32 color);
+void DrawRectangle(u8* screen, int x, int y, int width, int height, u32 color);
+
+u32 GetColor(const u8* screen, u32 x, u32 y);
+u32 GetCharSize(const char* str);
+u32 GetPrevCharSize(const char* str);
+u32 GetDrawStringWidth(const char* str);
+u32 GetDrawStringHeight(const char* str);
+
+void DrawCharacter(u8* screen, int character, int x, int y, u32 color, u32 bgcolor);
+void DrawString(u8* screen, const char* str, int x, int y, u32 color, u32 bgcolor);
+void PRINTF_ARGS(6) DrawStringF(u8* screen, int x, int y, u32 color, u32 bgcolor, const char* format, ...);
+
+void PRINTF_ARGS(1) ShowString(const char* format, ...);
+bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
+bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
+u32 PRINTF_ARGS(3) ShowSelectPrompt(u32 n, const char** options, const char* format, ...);
+bool PRINTF_ARGS(2) ShowUnlockPrompt(u32 param, const char* format, ...);
+bool ShowProgress(u64 current, u64 total, const char* opstr);
