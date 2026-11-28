@@ -33,6 +33,7 @@
 #define COLOR_DARKGREY      RGB(0xC0, 0xC0, 0xC0)
 #define COLOR_GREY          RGB(0x80, 0x80, 0x80)
 #define COLOR_LIGHTGREY     RGB(0x40, 0x40, 0x40)
+#define COLOR_LIGHTERGREY   RGB(0x20, 0x20, 0x20)
 #define COLOR_DARKRED       RGB(0x80, 0x00, 0x00)
 #define COLOR_DARKGREEN     RGB(0x00, 0x00, 0x80) // Dark Blue
 #define COLOR_DARKBLUE      RGB(0x00, 0x00, 0x80)
@@ -50,7 +51,19 @@
 #define COLOR_BOOT_BG       COLOR_BLACK
 #define COLOR_BOOT_FONT     COLOR_REALBLACK
 #define COLOR_SIDE_BAR      COLOR_DARKGREY
+#define COLOR_MARKED        COLOR_BRIGHTBLUE
 #define COLOR_ENTRY(e)      (((e)->type == T_DIR) ? COLOR_BRIGHTBLUE : ((e)->type == T_DOTDOT) ? COLOR_GREY : COLOR_STD_FONT)
+
+// Battery & HexViewer colors
+#define COLOR_BATTERY_CHARGING  COLOR_BRIGHTBLUE
+#define COLOR_BATTERY_FULL      COLOR_GREEN
+#define COLOR_BATTERY_MEDIUM    COLOR_ORANGE
+#define COLOR_BATTERY_LOW       COLOR_RED
+
+#define COLOR_HVOFFS        COLOR_GREY
+#define COLOR_HVOFFSI       COLOR_LIGHTGREY
+#define COLOR_HVASCII       COLOR_STD_FONT
+#define COLOR_HVHEX(c)      (((c) % 2) ? COLOR_DARKBLUE : COLOR_STD_FONT)
 
 // Screen dimensions & u16* framebuffers
 #define BYTES_PER_PIXEL     2
@@ -62,6 +75,7 @@
 #define SCREEN_WIDTH(s)     (((s) == TOP_SCREEN) ? SCREEN_WIDTH_TOP : SCREEN_WIDTH_BOT)
 #define SCREEN_SIZE_TOP     (SCREEN_WIDTH_TOP * SCREEN_HEIGHT * BYTES_PER_PIXEL)
 #define SCREEN_SIZE_BOT     (SCREEN_WIDTH_BOT * SCREEN_HEIGHT * BYTES_PER_PIXEL)
+#define SCREEN_SIZE(s)      (((s) == TOP_SCREEN) ? SCREEN_SIZE_TOP : SCREEN_SIZE_BOT)
 
 #define TOP_SCREEN          ((u16*)0x18300000)
 #define BOT_SCREEN          ((u16*)0x18346500)
@@ -104,6 +118,9 @@ void FormatBytes(char* str, u64 bytes, bool full);
 void PRINTF_ARGS(1) ShowString(const char* format, ...);
 bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
+u64 PRINTF_ARGS(3) ShowNumberPrompt(u64 default_val, const char* format, ...);
+u64 PRINTF_ARGS(3) ShowHexPrompt(u64 default_val, u32 n_digits, const char* format, ...);
+bool PRINTF_ARGS(3) ShowDataPrompt(u8* data, u32* size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
