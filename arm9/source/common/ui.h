@@ -18,7 +18,7 @@
 #define COLOR_TRANSPARENT   0xFFFFFFFF
 
 static inline u16 rgb888_buf_to_rgb565(const u8* rgb) {
-    return RGB(rgb[0], rgb[1], rgb[2]);
+    return RGB(rgb, rgb, rgb);
 }
 
 // Base colors (Black = White, Green = Blue)
@@ -69,6 +69,16 @@ static inline u16 rgb888_buf_to_rgb565(const u8* rgb) {
 #define COLOR_HVASCII       COLOR_STD_FONT
 #define COLOR_HVHEX(c)      (((c) % 2) ? COLOR_DARKBLUE : COLOR_STD_FONT)
 
+// TextViewer & Script colors
+#define COLOR_TVTEXT        COLOR_STD_FONT
+#define COLOR_TVOFFS        COLOR_GREY
+#define COLOR_TVOFFSL       COLOR_LIGHTGREY
+#define COLOR_TVRUN         COLOR_BRIGHTBLUE
+#define COLOR_TVCMT         COLOR_GREY
+#define COLOR_TVCMD         COLOR_DARKBLUE
+#define COLOR_TVHEAD        COLOR_DARKBLUE
+#define COLOR_TVSUB         COLOR_BRIGHTBLUE
+
 // Screen dimensions & u16* framebuffers
 #define BYTES_PER_PIXEL     2
 #define SCREEN_HEIGHT       240
@@ -104,21 +114,12 @@ void DrawQrCode(u16* screen, const u8* qrcode);
 u16 GetColor(const u16* screen, int x, int y);
 u32 GetCharSize(const char* str);
 u32 GetPrevCharSize(const char* str);
+const char* GetNextChar(const char* chr);
+const char* GetPrevChar(const char* chr);
+void IncChar(const char** chr);
+void DecChar(const char** chr);
 u32 GetDrawStringWidth(const char* str);
 u32 GetDrawStringHeight(const char* str);
-
-static inline const char* GetNextChar(const char* str) {
-    return str + GetCharSize(str);
-}
-static inline const char* GetPrevChar(const char* str) {
-    return str - GetPrevCharSize(str);
-}
-static inline void IncChar(const char** str) {
-    *str += GetCharSize(*str);
-}
-static inline void DecChar(const char** str) {
-    *str -= GetPrevCharSize(*str);
-}
 
 void DrawCharacter(u16* screen, u32 character, int x, int y, u32 color, u32 bgcolor);
 void DrawString(u16* screen, const char* str, int x, int y, u32 color, u32 bgcolor);
@@ -142,7 +143,7 @@ u64 PRINTF_ARGS(2) ShowNumberPrompt(u64 default_val, const char* format, ...);
 u64 PRINTF_ARGS(3) ShowHexPrompt(u64 default_val, u32 n_digits, const char* format, ...);
 bool PRINTF_ARGS(3) ShowDataPrompt(u8* data, u32* size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
-u32 PRINTF_ARGS(4) ShowHotkeyPrompt(int n, const char** options, const u32* keys, const char* format, ...);
+u32 PRINTF_ARGS(4) ShowHotkeyPrompt(u32 n, const char** options, const u32* keys, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
 bool PRINTF_ARGS(2) ShowRtcSetterPrompt(void* time, const char* format, ...);
