@@ -20,23 +20,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           submodules: recursive
 
-      - name: Install Python, firmtool, and 7zip
+      - name: Install Python, firmtool, and archive tools
         run: |
-          apt-get update && apt-get install -y python3 python3-pip p7zip-full git
-          pip3 install --break-system-packages -U git+https://github.com/TuxSH/firmtool.git
+          apt-get update && apt-get install -y python3 python3-pip p7zip-full zip git
+          pip3 install --break-system-packages -U git+https://github.com
 
-      - name: Build 3DSMODmEnU
+      - name: Build .firm file
         run: |
+          export PATH="$HOME/.local/bin:$PATH"
           make clean
-          make release
+          make
 
-      - name: Upload compiled files
+      - name: Upload compiled .firm
         uses: actions/upload-artifact@v4
         with:
-          name: 3DSMODmEnU-build
+          name: 3DSMODmEnU-firm
           path: |
-            release/*.zip
             output/*.firm
             *.firm
+            release/*.zip
