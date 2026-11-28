@@ -108,6 +108,6 @@ void TruncateString(char* dest, const char* orig, int nsize, int tpos);
 void FormatNumber(char* str, u64 number);
 void FormatBytes(char* str, u64 bytes, bool full);
 
-bool GetFontFromPbm(const void* pbm, u32 pbm_size, u8** font, u32* width);
-bool GetFontFromRiff(const void* riff, u32 riff_size, u8** font, u32* width, u32* height);
-void SetFont(const u8* font, u32 width, u32 height);
+const u8* GetFontFromPbm(const void* pbm, const u32 pbm_size, u32* w, u32* h);
+const u8* GetFontFromRiff(const void* riff, const u32 riff_size, u32* w, u32* h, u16* count);
+bool SetFont(const void* font, u32 font_size);
