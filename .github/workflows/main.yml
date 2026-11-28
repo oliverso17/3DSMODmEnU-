@@ -23,13 +23,11 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - name: Install Python venv, firmtool, and archive tools
+      - name: Install firmtool and archive tools
         run: |
-          apt-get update && apt-get install -y --no-install-recommends python3-venv p7zip-full zip git
-          python3 -m venv /opt/venv
-          /opt/venv/bin/pip install --upgrade pip setuptools wheel
-          /opt/venv/bin/pip install git+https://github.com
-          echo "/opt/venv/bin" >> $GITHUB_PATH
+          apt-get update && apt-get install -y --no-install-recommends python3-setuptools python3-pycryptodome p7zip-full zip git
+          git clone https://github.com /tmp/firmtool
+          cd /tmp/firmtool && python3 setup.py install
 
       - name: Build .firm file
         run: |
