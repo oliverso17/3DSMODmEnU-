@@ -7,6 +7,7 @@
 #pragma once
 
 #include "common.h"
+#include "fs.h"
 
 #ifndef PRINTF_ARGS
 #define PRINTF_ARGS(n) __attribute__((format(printf, n, n+1)))
@@ -48,12 +49,16 @@
 #define COLOR_STD_FONT      COLOR_REALBLACK
 #define COLOR_BOOT_BG       COLOR_BLACK
 #define COLOR_BOOT_FONT     COLOR_REALBLACK
+#define COLOR_SIDE_BAR      COLOR_DARKGREY
+#define COLOR_ENTRY(e)      (((e)->type == T_DIR) ? COLOR_BRIGHTBLUE : ((e)->type == T_DOTDOT) ? COLOR_GREY : COLOR_STD_FONT)
 
 // Screen dimensions & u16* framebuffers
 #define BYTES_PER_PIXEL     2
 #define SCREEN_HEIGHT       240
 #define SCREEN_WIDTH_TOP    400
 #define SCREEN_WIDTH_BOT    320
+#define SCREEN_WIDTH_MAIN   SCREEN_WIDTH_TOP
+#define SCREEN_WIDTH_ALT    SCREEN_WIDTH_BOT
 #define SCREEN_WIDTH(s)     (((s) == TOP_SCREEN) ? SCREEN_WIDTH_TOP : SCREEN_WIDTH_BOT)
 #define SCREEN_SIZE_TOP     (SCREEN_WIDTH_TOP * SCREEN_HEIGHT * BYTES_PER_PIXEL)
 #define SCREEN_SIZE_BOT     (SCREEN_WIDTH_BOT * SCREEN_HEIGHT * BYTES_PER_PIXEL)
@@ -63,9 +68,12 @@
 #define MAIN_SCREEN         TOP_SCREEN
 #define ALT_SCREEN          BOT_SCREEN
 
-// Font dimensions
+// Font & UTF buffer macros
 #define FONT_WIDTH_EXT      8
 #define FONT_HEIGHT_EXT     10
+#ifndef UTF_BUFFER_BYTESIZE
+#define UTF_BUFFER_BYTESIZE(n) (((n) * 4) + 1)
+#endif
 
 // UI function declarations matching ui.c (u16*)
 void ClearScreen(u16* screen, u32 color);
@@ -90,7 +98,8 @@ void DrawStringWrap(u16* screen, const char* str, int x, int y, int width, u32 c
 void PRINTF_ARGS(1) ShowString(const char* format, ...);
 bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
-u32 PRINTF_ARGS(3) ShowSelectPrompt(u32 n, const char** options, const char* format, ...);
+u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
+u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockPrompt(u32 param, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
 
@@ -98,4 +107,3 @@ void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_
 void TruncateString(char* dest, const char* orig, int nsize, int tpos);
 void FormatNumber(char* str, u64 number);
 void FormatBytes(char* str, u64 bytes, bool full);
-
