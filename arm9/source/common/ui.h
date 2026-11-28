@@ -106,7 +106,7 @@ bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
-bool PRINTF_ARGS(2) ShowUnlockPrompt(u32 param, const char* format, ...);
+bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
 int ShowBrightnessConfig(int set_brightness);
 
