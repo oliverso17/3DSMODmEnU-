@@ -111,3 +111,8 @@ void FormatBytes(char* str, u64 bytes, bool full);
 const u8* GetFontFromPbm(const void* pbm, const u32 pbm_size, u32* w, u32* h);
 const u8* GetFontFromRiff(const void* riff, const u32 riff_size, u32* w, u32* h, u16* count);
 bool SetFont(const void* font, u32 font_size);
+// Temporary stub
+u32 IdentifyFileType(const char* path) {
+    (void)path;   // silence unused parameter warning
+    return 0;     // 0 = unknown file type
+}
