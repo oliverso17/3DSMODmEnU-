@@ -95,18 +95,22 @@ void PRINTF_ARGS(6) DrawStringF(u16* screen, int x, int y, u32 color, u32 bgcolo
 void PRINTF_ARGS(4) DrawStringCenter(u16* screen, u32 color, u32 bgcolor, const char* format, ...);
 void DrawStringWrap(u16* screen, const char* str, int x, int y, int width, u32 color, u32 bgcolor);
 
+void WordWrapString(char* str, int llen);
+void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_right);
+void TruncateString(char* dest, const char* orig, int nsize, int tpos);
+void FormatNumber(char* str, u64 number);
+void FormatBytes(char* str, u64 bytes, bool full);
+
 void PRINTF_ARGS(1) ShowString(const char* format, ...);
 bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockPrompt(u32 param, const char* format, ...);
+u32 ShowInputPrompt(char* inputstr, u32 max_size, u32 resize, const char* alphabet, const char* format, ...);
+bool ShowRtcSetterPrompt(void* time, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
-
-void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_right);
-void TruncateString(char* dest, const char* orig, int nsize, int tpos);
-void FormatNumber(char* str, u64 number);
-void FormatBytes(char* str, u64 bytes, bool full);
+void ShowBrightnessConfig(void);
 
 const u8* GetFontFromPbm(const void* pbm, const u32 pbm_size, u32* w, u32* h);
 const u8* GetFontFromRiff(const void* riff, const u32 riff_size, u32* w, u32* h, u16* count);
