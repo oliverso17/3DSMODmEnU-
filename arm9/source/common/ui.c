@@ -1,9 +1,11 @@
-// Copyright 2013 Normmatt / 2018 d0k3
-// Licensed under GPLv2 or any later version
-// Refer to the license.txt file included.
+// Temporary stub implementation of ui.c
+// This allows the project to link, but most UI features will be non-functional.
 
-// Temporary stubs so the linker succeeds
-// (these do nothing – UI features that call them will be broken)
+#include "common.h"
+#include "ui.h"
+#include "fs.h"          // for DirEntry
+#include <stdbool.h>
+#include <stddef.h>
 
 void ClearScreen(u16* screen, u32 color) {}
 void ClearScreenF(bool clear_main, bool clear_alt, u32 color) {}
@@ -17,8 +19,8 @@ u32 GetCharSize(const char* str) { return 1; }
 u32 GetPrevCharSize(const char* str) { return 1; }
 const char* GetNextChar(const char* chr) { return chr + 1; }
 const char* GetPrevChar(const char* chr) { return chr - 1; }
-void IncChar(const char** chr) { (*chr)++; }
-void DecChar(const char** chr) { (*chr)--; }
+void IncChar(const char** chr) { if (chr && *chr) (*chr)++; }
+void DecChar(const char** chr) { if (chr && *chr) (*chr)--; }
 u32 GetDrawStringWidth(const char* str) { return 0; }
 u32 GetDrawStringHeight(const char* str) { return 0; }
 
