@@ -161,3 +161,11 @@ bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* f
 u32 PRINTF_ARGS(3) ShowSelectPrompt(u32 n, const char** options, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockPrompt(u32 param, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
+void DrawPixel(u8* screen, int x, int y, u32 color);
+void PRINTF_ARGS(4) DrawStringCenter(u8* screen, u32 color, u32 bgcolor, const char* format, ...);
+void DrawStringWrap(u8* screen, const char* str, int x, int y, int width, u32 color, u32 bgcolor);
+
+void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_right);
+void TruncateString(char* dest, const char* orig, int nsize, int tpos);
+void FormatNumber(char* str, u64 number);
+void FormatBytes(char* str, u64 bytes, bool full);
