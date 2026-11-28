@@ -18,7 +18,7 @@
 #define COLOR_TRANSPARENT   0xFFFFFFFF
 
 static inline u16 rgb888_buf_to_rgb565(const u8* rgb) {
-    return RGB(rgb, rgb, rgb);
+    return RGB(rgb[0], rgb[1], rgb[2]);
 }
 
 // Base colors (Black = White, Green = Blue)
