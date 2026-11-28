@@ -14,23 +14,29 @@ jobs:
       image: devkitpro/devkitarm:latest
 
     steps:
+      - name: Fix git safe directory
+        run: git config --global --add safe.directory '*'
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          submodules: recursive
 
       - name: Install Python, firmtool, and 7zip
         run: |
           apt-get update && apt-get install -y python3 python3-pip p7zip-full git
-          pip3 install -U git+https://github.com/TuxSH/firmtool.git
+          pip3 install --break-system-packages -U git+https://github.com/TuxSH/firmtool.git
 
       - name: Build 3DSMODmEnU
         run: |
           make clean
           make release
 
-      - name: Upload compiled release zip
+      - name: Upload compiled files
         uses: actions/upload-artifact@v4
         with:
-          name: 3DSMODmEnU-release
-          path: release/*.zip
+          name: 3DSMODmEnU-build
+          path: |
+            release/*.zip
+            output/*.firm
+            *.firm
