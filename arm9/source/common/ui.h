@@ -17,6 +17,10 @@
 #define RGB(r,g,b)          ((((r)>>3)<<11)|(((g)>>2)<<5)|((b)>>3))
 #define COLOR_TRANSPARENT   0xFFFFFFFF
 
+static inline u16 rgb888_buf_to_rgb565(const u8* rgb) {
+    return RGB(rgb[0], rgb[1], rgb[2]);
+}
+
 // Base colors (Black = White, Green = Blue)
 #define COLOR_BLACK         RGB(0xFF, 0xFF, 0xFF) // White
 #define COLOR_WHITE         RGB(0xFF, 0xFF, 0xFF)
@@ -103,6 +107,19 @@ u32 GetPrevCharSize(const char* str);
 u32 GetDrawStringWidth(const char* str);
 u32 GetDrawStringHeight(const char* str);
 
+static inline const char* GetNextChar(const char* str) {
+    return str + GetCharSize(str);
+}
+static inline const char* GetPrevChar(const char* str) {
+    return str - GetPrevCharSize(str);
+}
+static inline void IncChar(const char** str) {
+    *str += GetCharSize(*str);
+}
+static inline void DecChar(const char** str) {
+    *str -= GetPrevCharSize(*str);
+}
+
 void DrawCharacter(u16* screen, u32 character, int x, int y, u32 color, u32 bgcolor);
 void DrawString(u16* screen, const char* str, int x, int y, u32 color, u32 bgcolor);
 void PRINTF_ARGS(6) DrawStringF(u16* screen, int x, int y, u32 color, u32 bgcolor, const char* format, ...);
@@ -125,6 +142,7 @@ u64 PRINTF_ARGS(2) ShowNumberPrompt(u64 default_val, const char* format, ...);
 u64 PRINTF_ARGS(3) ShowHexPrompt(u64 default_val, u32 n_digits, const char* format, ...);
 bool PRINTF_ARGS(3) ShowDataPrompt(u8* data, u32* size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
+u32 PRINTF_ARGS(4) ShowHotkeyPrompt(int n, const char** options, const u32* keys, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
 bool PRINTF_ARGS(2) ShowRtcSetterPrompt(void* time, const char* format, ...);
