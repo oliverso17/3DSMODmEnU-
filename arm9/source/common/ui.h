@@ -117,6 +117,8 @@ void FormatNumber(char* str, u64 number);
 void FormatBytes(char* str, u64 bytes, bool full);
 
 void PRINTF_ARGS(1) ShowString(const char* format, ...);
+void PRINTF_ARGS(2) ShowStringF(u16* screen, const char* format, ...);
+void PRINTF_ARGS(5) ShowIconStringF(u16* screen, const u16* icon, int w, int h, const char* format, ...);
 bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
 u64 PRINTF_ARGS(2) ShowNumberPrompt(u64 default_val, const char* format, ...);
