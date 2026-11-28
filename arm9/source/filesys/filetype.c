@@ -1,3 +1,5 @@
+bool GetFontFromPbm(const void* pbm, u32 pbm_size, u8** font, u32* width);
+bool GetFontFromRiff(const void* riff, u32 riff_size, u8** font, u32* width, u32* height);
 #include "filetype.h"
 #include "fsutil.h"
 #include "image.h"
