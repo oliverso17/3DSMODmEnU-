@@ -8,6 +8,7 @@
 
 #include "common.h"
 #include "fs.h"
+#include "rtc.h"
 
 #ifndef PRINTF_ARGS
 #define PRINTF_ARGS(n) __attribute__((format(printf, n, n+1)))
@@ -110,6 +111,7 @@ void PRINTF_ARGS(4) DrawStringCenter(u16* screen, u32 color, u32 bgcolor, const 
 void DrawStringWrap(u16* screen, const char* str, int x, int y, int width, u32 color, u32 bgcolor);
 
 void WordWrapString(char* str, int llen);
+void MultiLineString(char* dest, const char* orig, int llen, int lcnt);
 void ResizeString(char* dest, const char* orig, int nsize, int tpos, bool align_right);
 void TruncateString(char* dest, const char* orig, int nsize, int tpos);
 void FormatNumber(char* str, u64 number);
@@ -118,12 +120,13 @@ void FormatBytes(char* str, u64 bytes, bool full);
 void PRINTF_ARGS(1) ShowString(const char* format, ...);
 bool PRINTF_ARGS(2) ShowPrompt(bool ask, const char* format, ...);
 bool PRINTF_ARGS(3) ShowStringPrompt(char* inputstr, u32 max_size, const char* format, ...);
-u64 PRINTF_ARGS(3) ShowNumberPrompt(u64 default_val, const char* format, ...);
+u64 PRINTF_ARGS(2) ShowNumberPrompt(u64 default_val, const char* format, ...);
 u64 PRINTF_ARGS(3) ShowHexPrompt(u64 default_val, u32 n_digits, const char* format, ...);
 bool PRINTF_ARGS(3) ShowDataPrompt(u8* data, u32* size, const char* format, ...);
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
+bool PRINTF_ARGS(2) ShowRtcSetterPrompt(DsTime* time, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
 int ShowBrightnessConfig(int set_brightness);
 
