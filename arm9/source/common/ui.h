@@ -8,7 +8,6 @@
 
 #include "common.h"
 #include "fs.h"
-#include "rtc.h"
 
 #ifndef PRINTF_ARGS
 #define PRINTF_ARGS(n) __attribute__((format(printf, n, n+1)))
@@ -126,7 +125,7 @@ bool PRINTF_ARGS(3) ShowDataPrompt(u8* data, u32* size, const char* format, ...)
 u32 PRINTF_ARGS(3) ShowSelectPrompt(int n, const char** options, const char* format, ...);
 u32 PRINTF_ARGS(4) ShowFileScrollPrompt(int n, const DirEntry** options, bool hide_ext, const char* format, ...);
 bool PRINTF_ARGS(2) ShowUnlockSequence(u32 param, const char* format, ...);
-bool PRINTF_ARGS(2) ShowRtcSetterPrompt(DsTime* time, const char* format, ...);
+bool PRINTF_ARGS(2) ShowRtcSetterPrompt(void* time, const char* format, ...);
 bool ShowProgress(u64 current, u64 total, const char* opstr);
 int ShowBrightnessConfig(int set_brightness);
 
